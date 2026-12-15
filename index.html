@@ -136,7 +136,138 @@ body.guided-urdu [data-ur]:not(input):not(select):not(option){font-family:"Noto 
 <div class="rate-statusline"><p id="rateCount" aria-live="polite"></p><button id="resetRateSearch" type="button" class="btn outline small">Reset filters</button></div><div class="rate-legend" aria-hidden="true"><span>Section &amp; applicability</span><span data-ur="فائلر (ATL)">Filer (ATL)</span><span data-ur="نان فائلر (Non-ATL)">Non-filer (Non-ATL)</span><span>Late filer</span></div><div class="rate-list" id="rateList" aria-label="Matching withholding rates"></div><div class="rate-pages"><button type="button" class="btn outline small" id="ratePrev">Previous</button><span id="ratePage"></span><button type="button" class="btn outline small" id="rateNext">Next</button></div>
 <div class="notice rate-disclaimer" id="rateSourceNote"></div><p class="footnote">The directory reproduces the two supplied FBR cards as published for Finance Acts 2025 and 2026. A blank rate means the card does not state a separate rate; it is not zero or an exemption. Where a rate is a slab, fixed amount, or formula, verify the specific conditions rather than applying a flat percentage. Subsequent amendments, exemptions and the Income Tax Ordinance prevail. For TY 2025 historical withholding rates, see FBR’s official archive. Ordinary salary comparison is available above.</p></div></section>
 <section class="section packages" id="packages"><div class="wrap"><div class="section-head"><div class="intro"><div class="eyebrow" data-ur="مشاورتی پیکجز">Service packages</div><h2 data-ur="اپنی ضرورت کے مطابق خدمات منتخب کریں۔">Choose support that fits your needs.</h2><p data-ur="فیس کام کی نوعیت اور دائرہ کار کے مطابق مشاورت کے بعد طے ہوگی۔">Request a tailored quotation. We agree the scope and fee before starting work.</p></div></div><div class="package-grid"><article class="package-card"><h3  data-ur="انفرادی ٹیکس فائلنگ">Individual filing</h3><p  data-ur="تنخواہ دار اور انفرادی ٹیکس دہندگان کے لیے۔">For salaried persons and individual taxpayers.</p><ul><li  data-ur="NTN اور ٹیکس پروفائل کا جائزہ">NTN and tax profile review</li><li  data-ur="سالانہ انکم ٹیکس ریٹرن">Annual income tax return</li><li  data-ur="جہاں لازم ہو ویلتھ اسٹیٹمنٹ">Wealth statement where applicable</li><li  data-ur="کٹوتی اور فائلر اسٹیٹس کا جائزہ">Review of withholding and ATL requirements</li></ul><a class="btn outline" href="#contact" data-package="0" data-ur="فیس معلوم کریں">Request quotation ↗</a></article><article class="package-card featured"><h3  data-ur="کاروباری ٹیکس کمپلائنس">Business compliance</h3><p  data-ur="انفرادی کاروبار، پارٹنرشپ اور چھوٹے کاروبار کے لیے۔">For sole proprietors, partnerships and SMEs.</p><ul><li  data-ur="انکم اور ودہولڈنگ ٹیکس">Income tax and withholding support</li><li  data-ur="وفاقی و صوبائی سیلز ٹیکس کا جائزہ">Federal / provincial sales tax review</li><li  data-ur="متعلقہ ریٹرنز کی تیاری">Periodic return preparation</li><li  data-ur="حساب کتاب اور ریکنسلی ایشن">Bookkeeping and reconciliations</li></ul><a class="btn" href="#contact" data-package="1" data-ur="فیس معلوم کریں">Request quotation ↗</a></article><article class="package-card"><h3  data-ur="کارپوریٹ مشاورت">Corporate advisory</h3><p  data-ur="کمپنیوں کی مسلسل ٹیکس اور قانونی کمپلائنس کے لیے۔">For companies needing ongoing compliance support.</p><ul><li  data-ur="SECP سالانہ اور دیگر فائلنگ">SECP annual and event-based filings</li><li  data-ur="کارپوریٹ انکم اور ودہولڈنگ ٹیکس">Corporate income and withholding tax</li><li  data-ur="اکاؤنٹنگ اور مینجمنٹ رپورٹس">Accounting and management reporting</li><li  data-ur="ٹیکس نوٹس اور آڈٹ میں متفقہ معاونت">Tax notice and audit support by scope</li></ul><a class="btn outline" href="#contact" data-package="2" data-ur="فیس معلوم کریں">Request quotation ↗</a></article></div></div></section><section class="section" id="about"><div class="wrap"><div class="section-head"><div class="intro"><div class="eyebrow">Working with Tax Ease Solution</div><h2>Clear advice. A structured approach.</h2><p>We focus on understanding your obligations, reviewing your records and agreeing the scope before work begins.</p></div></div><div class="process"><article class="step"><h3>Discuss your case</h3><p>Tell us about your tax profile, business and the issue requiring attention.</p></article><article class="step"><h3>Agree the scope</h3><p>We identify deliverables, documentation, timelines and fees for your review.</p></article><article class="step"><h3>Prepare &amp; review</h3><p>We organize records, prepare calculations or filings, and review with you.</p></article><article class="step"><h3>Submit &amp; follow up</h3><p>Where authorized, we assist with submission, confirmations and next steps.</p></article></div></div></section>
-<section class="section cream" id="resources"><div class="wrap"><div class="section-head"><div class="intro"><div class="eyebrow">Knowledge centre</div><h2>Stay informed and organized.</h2><p>Access official legislation and create a simple personal compliance tracker for upcoming tasks.</p></div></div><div class="planning"><div class="planner"><h3>My compliance planner</h3><p>Enter deadlines you have independently verified for your own circumstances. Tasks remain in this browser only.</p><form class="plannerform" id="plannerForm"><div class="field"><label for="taskName">Obligation</label><input id="taskName" required maxlength="100" placeholder="e.g. Monthly sales tax return"></div><div class="field"><label for="taskDate">Verified due date</label><input id="taskDate" type="date" required></div><button class="btn" type="submit">Add compliance task</button></form><div class="tasklist" id="taskList" aria-live="polite"></div><div class="tool-actions"><button class="btn outline small" id="exportTasks" type="button">Export CSV</button></div><small class="footnote">Not a statutory deadline database or reminder service. Do not enter confidential information; browser data may be cleared.</small></div>
+<section class="section cream" id="resources"><div class="wrap"><div class="section-head"><div class="intro"><div class="eyebrow">Knowledge centre</div><h2>Stay informed and organized.</h2><p>Access official legislation and create a simple personal compliance tracker for upcoming tasks.</p></div></div><style>#tesdesk{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,34px);margin:0 0 32px}#tesdesk :is(input,select){padding:12px;border:1px solid #abc3bc;border-radius:9px;font:inherit;max-width:100%;background:white;color:var(--ink)}#tesdesk a{display:block;padding:16px 0;border-top:1px solid var(--line);color:var(--accent);overflow-wrap:anywhere}#tesdesk a:hover{text-decoration:underline}#tesdesk small{display:block;color:var(--muted)}#tesdesk summary{cursor:pointer;font-weight:bold;padding:14px 0}</style>
+<div id="tesdesk"><div class="eyebrow">Tax Ease Solution • Pakistan</div><h3>Tax updates and case law</h3><p>Selected documents only. Tribunal links open publisher copies. Check later appeals and the law applicable to your tax year before relying on a decision.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><input style="flex:1;min-width:0" id="tesquery" type="search" placeholder="Search a case, section or reference" aria-label="Search documents"><select aria-label="Document type" id="teskind"><option value="">All documents</option><option>SRO</option><option>Circular</option><option>Notification</option><option>ATIR</option><option>Sindh High Court</option><option>Blog</option></select></div><details open><summary id="tescount" aria-live="polite">Documents</summary><div id="teslist" style="max-height:410px;overflow:auto"></div></details></div>
+<script id="tesrecords" type="application/json">[
+ [
+  "SRO",
+  "FBR • SRO 2097(I)/2026",
+  "10 November 2026 • Income Tax Rules, rule 81B • ATL-U undertaking",
+  "https://download1.fbr.gov.pk/SROs/202611101511326308SRO2097of2026.pdf"
+ ],
+ [
+  "ATIR",
+  "Waqas Steel Furnace — Rule 44(4) notice",
+  "ATIR Lahore · ITA 2481/LB/2024 · 10 Oct 2024",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo3452024.pdf"
+ ],
+ [
+  "ATIR",
+  "Sufi Steel Industries — Reconciliation ignored",
+  "ATIR Lahore · ITA 5677/LB/2023 · 13 Oct 2023",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo662024.pdf"
+ ],
+ [
+  "ATIR",
+  "Pak Trans Oil — Service and hearing",
+  "ATIR Lahore · ITA 1372/LB/2023 · 17 Oct 2023",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo922024.pdf"
+ ],
+ [
+  "ATIR",
+  "Super Asia — Transaction particulars",
+  "ATIR Lahore · ITA 1344/LB/2018 · 22 Jul 2024",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo3052024.pdf"
+ ],
+ [
+  "ATIR",
+  "Shakir Ullah • Usman Textile — Section 153(1) applicability",
+  "ATIR Lahore · ITA 2681/LB/2024 · 18 Sep 2024",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo112025.pdf"
+ ],
+ [
+  "ATIR",
+  "Dawakhana Hakim Ajmal Khan — Below-threshold expenses",
+  "ATIR Lahore · ITA 4343/LB/2021 · 25 May 2026",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo2032026.pdf"
+ ],
+ [
+  "ATIR",
+  "JW-Enviro Pakistan — Sections 161 and 205",
+  "ATIR Lahore · ITA 3695/L8/2024 · 25 Sep 2024 • Verify printed bench code before citation",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo642025.pdf"
+ ],
+ [
+  "ATIR",
+  "Muhammad Asif Raza — Sections 176, 122(9) and 122(5A)",
+  "ATIR Lahore · ITA 3134/LB/2024 · 12 Aug 2024",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo242025.pdf"
+ ],
+ [
+  "ATIR",
+  "CIR v Diamond Products — Section 122(9) scope",
+  "ATIR Lahore · ITA 1629/LB/2016 · 12 Sep 2023",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo422024.pdf"
+ ],
+ [
+  "ATIR",
+  "Nighat Ahmad — Sections 111 and 122(9)",
+  "ATIR Lahore · ITA 2861/LB/2023 · 8 Aug 2023",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmail022024.pdf"
+ ],
+ [
+  "ATIR",
+  "United Industries — Definite information",
+  "ATIR Lahore · ITA 5269/LB/2022 · 24 Oct 2024",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo092025.pdf"
+ ],
+ [
+  "ATIR",
+  "CIR v HNR Co. — Section 122(5A) conditions",
+  "ATIR Lahore · ITA 1165/LB/2020 · 13 Jan 2025",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo752025.pdf"
+ ],
+ [
+  "ATIR",
+  "Shahbaz Ahmad — Section 122(5A) versus section 177",
+  "ATIR Islamabad · ITA 1125/IB/2022 · 31 Jul 2023",
+  "https://paklaweservice.com/updates/cases/DirectTaxCaseEmailNo3102024.pdf"
+ ],
+ [
+  "Sindh High Court",
+  "A1 &nbsp; Rule 44(4) • Missing payee evidence",
+  "ITRA 411–413/2025 · 21 May 2026 · pp. 3–5",
+  "https://caselaw.shc.gov.pk/caselaw/view-file/MzE0NDAzY2Ztcy1kYzgz"
+ ],
+ [
+  "Sindh High Court",
+  "A2 &nbsp; ThalNova Power Thar v CIR • Default surcharge",
+  "ITRA 365/2022 · 1 Oct 2026 · paras 18, 30–32",
+  "https://caselaw.shc.gov.pk/caselaw/view-file/MzI1MTUzY2Ztcy1kYzgz"
+ ],
+ [
+  "Sindh High Court",
+  "B1 &nbsp; Section 176(1)(b) • Bank movements",
+  "CP D-8642/2017 and connected petitions · 17 Sep 2021 · closing directions",
+  "https://caselaw.shc.gov.pk/caselaw/view-file/MTUzNDIw"
+ ],
+ [
+  "Sindh High Court",
+  "B2 &nbsp; K-Electric v Pakistan • Authority to issue notices",
+  "Suit 320/2020 · 18 May 2022 · paras 6–8 · single judge",
+  "https://caselaw.shc.gov.pk/caselaw/view-file/MTY2NzYzY2Ztcy1kYzgz"
+ ],
+ [
+  "Sindh High Court",
+  "B3 &nbsp; Mujahid Oil Refinery v Federation • Old records",
+  "CP D-1532/2021 · hearing 8 Apr 2026 · paras 1, 10",
+  "https://caselaw.shc.gov.pk/caselaw/view-file/MzE3MTUzY2Ztcy1kYzgz"
+ ],
+ [
+  "Sindh High Court",
+  "B4 &nbsp; CIR v Mahvash and Jahangir Siddiqui Foundation • Audit report",
+  "ITRA 32/2020 · 25 Aug 2021 · pp. 3–4",
+  "https://caselaw.shc.gov.pk/caselaw/view-file/MTUyNzA4Y2Ztcy1kYzgz"
+ ],
+ [
+  "Sindh High Court",
+  "B5 &nbsp; CIR v All Pakistan Rajputana Federation • Amendment order",
+  "ITRA 16/2011 · 21 Feb 2014 · concluding analysis",
+  "https://caselaw.shc.gov.pk/caselaw/view-file/MTI5ODI2Y2Ztcy1kYzgz"
+ ]
+]</script>
+<script>(()=>{const el=id=>document.getElementById('tes'+id),r=JSON.parse(el('records').textContent),q=el('query'),k=el('kind'),l=el('list');function show(){l.replaceChildren();for(const [kind,title,ref,url] of r){if(k.value&&k.value!==kind||![kind,title,ref].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))continue;const a=document.createElement('a'),m=document.createElement('small');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=title+' ↗';m.textContent=kind+' · '+ref;a.append(m);l.append(a)}el('count').textContent=l.children.length?l.children.length+' documents':'No matches in this collection'}q.oninput=k.onchange=show;show()})();</script><div class="planning"><div class="planner"><h3>My compliance planner</h3><p>Enter deadlines you have independently verified for your own circumstances. Tasks remain in this browser only.</p><form class="plannerform" id="plannerForm"><div class="field"><label for="taskName">Obligation</label><input id="taskName" required maxlength="100" placeholder="e.g. Monthly sales tax return"></div><div class="field"><label for="taskDate">Verified due date</label><input id="taskDate" type="date" required></div><button class="btn" type="submit">Add compliance task</button></form><div class="tasklist" id="taskList" aria-live="polite"></div><div class="tool-actions"><button class="btn outline small" id="exportTasks" type="button">Export CSV</button></div><small class="footnote">Not a statutory deadline database or reminder service. Do not enter confidential information; browser data may be cleared.</small></div>
 <div class="resource-box"><h3>Official resources</h3><p>Always check the latest legislation and notifications before relying on a rate or deadline.</p><a class="resource-link" href="https://fbr.gov.pk/Categ/Income-Tax-Ordinance/326" target="_blank" rel="noopener"><div><strong>Income Tax Ordinance, 2001</strong><small>FBR legislation and amended versions</small></div><span>↗</span></a><a class="resource-link" href="https://www.fbr.gov.pk/withholding-tax-rate-card/174298/174301" target="_blank" rel="noopener"><div><strong>Withholding tax rate cards</strong><small>Current and historical tax years</small></div><span>↗</span></a><a class="resource-link" href="https://iris.fbr.gov.pk/" target="_blank" rel="noopener"><div><strong>FBR IRIS</strong><small>Tax registration and online filings</small></div><span>↗</span></a><a class="resource-link" href="https://www.secp.gov.pk/company-formation/registration-of-company/" target="_blank" rel="noopener"><div><strong>SECP company registration</strong><small>Incorporation guidance and eZfile resources</small></div><span>↗</span></a><a class="resource-link" href="https://www.fbr.gov.pk/" target="_blank" rel="noopener"><div><strong>FBR announcements</strong><small>Official notices, circulars and updates</small></div><span>↗</span></a></div></div>
 <div class="section-head" style="margin-top:48px"><div class="intro"><h3>Practical compliance guides</h3></div></div><div class="insights" id="guides"></div></div></section>
 <section class="section"><div class="wrap faq"><div class="intro"><div class="eyebrow">Questions &amp; answers</div><h2>Get clarity before you start.</h2><p>Need advice specific to your circumstances? <a class="textlink" href="#contact">Speak to us.</a></p></div><div><details><summary>Does an NTN automatically make me an active taxpayer?</summary><p>No. Registration and inclusion in the Active Taxpayers List are separate. Applicable filing and other conditions must be met.</p></details><details><summary>Can you assist with both federal and provincial sales tax?</summary><p>Yes. We can review your supplies or services, registration requirements, returns, invoicing and reconciliations for relevant jurisdictions.</p></details><details><summary>Can you help if I have received a tax notice?</summary><p>Yes. Contact us promptly with the provision, relevant period, response deadline and an overview of the issue. Representation and drafting are subject to agreed scope and authorization.</p></details><details><summary>Do you provide monthly accounting or finance support?</summary><p>We offer bookkeeping, reconciliations, payroll, financial reporting and management support. Scope and frequency can be agreed according to your needs.</p></details><details><summary>How will I share confidential records?</summary><p>We will agree an appropriate document-sharing method after consultation. This website does not upload or store your confidential records.</p></details><details><summary>What will the service cost?</summary><p>Fees depend on the taxpayer type, complexity and scope. We confirm the proposed fees before commencing work.</p></details></div></div></section>
