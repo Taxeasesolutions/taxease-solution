@@ -31,7 +31,7 @@ function lookup(q){
  if(year&&rate&&!title.includes(year))continue;
  if(code&&rate&&!hay.includes(code[0]))continue;
  if(!goal&&!terms.every(w=>hay.includes(w)))continue;
- let score=(goal?200:0)+(rate?(title.includes('2027')?40:10):50)+(title.includes(s)?12:0);
+ let score=(r[3]==='Research note'&&/faceless|uae|rental income|naseer|2276|245a|دبئی/.test(s)?350:0)+(goal?200:0)+(rate?(title.includes('2027')?40:10):50)+(title.includes(s)?12:0);
  if(code&&rate&&title.startsWith(code[1]+' '))score+=70;
  if(s==='236c'&&r[2].includes('side=sell'))score+=300;
  matches.push([score,r])
