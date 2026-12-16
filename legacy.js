@@ -35,11 +35,11 @@ const guides=[
 ];
 const filters=['All services','Taxation','Disputes','Corporate','Accounting','Advisory'];
 let active='All services', modalService=0, previousFocus=null;
-function renderServices(){const target=$('serviceCards');target.replaceChildren();services.forEach((s,i)=>{if(active!=='All services'&&s.f!==active)return;const card=E('article','service-card');card.append(E('div','family',s.f),E('h3','',s.t),E('p','',s.d));const b=E('button','', 'Explore service ↗');b.type='button';b.setAttribute('aria-label','Explore '+s.t);b.onclick=()=>openDetail(s,i);card.append(b);target.append(card);});}
+function renderServices(){const target=$('serviceCards');target.replaceChildren();services.forEach((s,i)=>{if(active!=='All services'&&s.f!==active)return;const card=E('article','service-card');card.append(E('div','family',s.f),E('h3','',s.t),E('p','',s.d));const b=E('button','', 'Explore service →');b.type='button';b.setAttribute('aria-label','Explore '+s.t);b.onclick=()=>openDetail(s,i);card.append(b);target.append(card);});}
 filters.forEach(f=>{const b=E('button','filter',f);b.type='button';b.setAttribute('aria-pressed',String(f===active));b.onclick=()=>{active=f;document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',String(x.textContent===f)));renderServices();};$('serviceFilters').append(b);});
 services.forEach((s,i)=>$('clientService').add(new Option(s.t,String(i))));renderServices();
-industries.forEach(([t,d,i,type])=>{const b=E('button','industry');b.type='button';b.append(E('strong','',t),E('span','',d),E('b','','Discuss your needs ↗'));b.onclick=()=>{setService(i,type);location.hash='contact';$('clientName').focus({preventScroll:true});};$('industryGrid').append(b);});
-guides.forEach(g=>{const c=E('article','article');c.append(E('div','eyebrow',g.f),E('h3','',g.t),E('p','',g.d));const b=E('button','btn outline small','Read guide ↗');b.type='button';b.onclick=()=>openDetail(g,g.s,true);c.append(b);$('guides').append(c);});
+industries.forEach(([t,d,i,type])=>{const b=E('button','industry');b.type='button';b.append(E('strong','',t),E('span','',d),E('b','','Discuss your needs →'));b.onclick=()=>{setService(i,type);location.hash='contact';$('clientName').focus({preventScroll:true});};$('industryGrid').append(b);});
+guides.forEach(g=>{const c=E('article','article');c.append(E('div','eyebrow',g.f),E('h3','',g.t),E('p','',g.d));const b=E('button','btn outline small','Read guide →');b.type='button';b.onclick=()=>openDetail(g,g.s,true);c.append(b);$('guides').append(c);});
 function setService(i,type){$('clientService').value=String(i);if(type)$('clientType').value=type;}
 function openDetail(s,i,guide=false){modalService=i;previousFocus=document.activeElement;$('modalFamily').textContent=s.f;$('modalTitle').textContent=s.t;$('modalDesc').textContent=s.d;$('modalListTitle').textContent=guide?'Preparation steps':'How we can help';$('modalList').replaceChildren(...s.items.map(v=>E('li','',v)));$('modalFoot').textContent='Requirements depend on your circumstances and the applicable legislation. Scope, documents, fees and timelines are agreed before engagement.';$('detailModal').showModal();}
 $('closeModal').onclick=()=>$('detailModal').close();$('detailModal').addEventListener('close',()=>{if(previousFocus)previousFocus.focus({preventScroll:true});});$('detailModal').addEventListener('click',e=>{if(e.target===$('detailModal'))$('detailModal').close();});$('modalCTA').onclick=()=>{setService(modalService);$('detailModal').close();};
@@ -126,7 +126,7 @@ function renderRates(){
   const card=E('article','rate-record');const title=E('div','rate-description');title.append(E('h4','',r.d));if(r.a)title.append(E('p','condition',r.a));if(r.b)title.append(E('p','condition',r.b));if(r.notes)title.append(E('p','condition',r.notes));card.append(title);
   r.rates.forEach((value,i)=>{
     const cell=E('div','ratecell');cell.append(E('span','status-label',RATE_LABELS[i]),E('strong','ratevalue'+(value?'':' not-stated'),value||'Not stated'));
-    if(r.flat[i]!==null){const b=E('button','rate-use','Use in estimator ↗');b.type='button';b.setAttribute('aria-label','Use section '+r.s+' '+RATE_LABELS[i]+' '+value+' in estimator');b.onclick=()=>useDirectoryRate(r,i,year);cell.append(b);}
+    if(r.flat[i]!==null){const b=E('button','rate-use','Use in estimator →');b.type='button';b.setAttribute('aria-label','Use section '+r.s+' '+RATE_LABELS[i]+' '+value+' in estimator');b.onclick=()=>useDirectoryRate(r,i,year);cell.append(b);}
     card.append(cell);
   });
   const details=E('details','rate-reference');details.append(E('summary','','Legal reference & source row'),E('p','',r.ref||'Reference not supplied'),E('p','','FBR TY '+year+' rate card, worksheet “Withholding Tax Rates”, row '+r.row+'.'));card.append(details);list.append(card);
@@ -165,13 +165,24 @@ function lookupPropertyRate(value,year,section){
 }
 const propertyFormatRate=r=>Number(r).toLocaleString('en-PK',{maximumFractionDigits:2,minimumFractionDigits:0})+'%';
 function currentPropertySection(){return $('propertySell').checked?'236C':'236K';}
+function readPKR(raw,unit='1'){
+ const v=raw.trim().toLowerCase().replace(/[۰-۹]/g,x=>String(x.charCodeAt(0)-1776)).replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632)).replace(/٫/g,'.').replace(/٬/g,',');
+ const suffix=v.match(/(crores?|karor|crore|لاکھ|کروڑ|lakhs?|lacs?|million|ملین|pkr)$/i);
+ let factor=Number(unit);
+ if(suffix){const f=/^(crore|karor|کروڑ)/.test(suffix[1])?1e7:/^(million|ملین)/.test(suffix[1])?1e6:suffix[1]==='pkr'?1:1e5;if(factor!==1&&f!==factor)return NaN;factor=f}
+ const n=parsePropertyAmount(suffix?v.slice(0,-suffix[0].length):v);
+ if(n===null)return suffix?NaN:null;
+ return n*factor<=1e12?Math.round(n*factor*100)/100:NaN
+}
 function renderProperty(){
  const section=currentPropertySection(),purchase=section==='236K',year=$('propertyYear').value;
- const amount=parsePropertyAmount($('propertyValue').value);
+ const amount=readPKR($('propertyValue').value,$('unit').value||'1');
+ $('converted').textContent=Number.isFinite(amount)?money(amount):'';
+ $('printProperty').disabled=!Number.isFinite(amount);
  $('propertyResultTitle').textContent=T((purchase?'Purchase':'Sale')+' tax comparison — TY '+year,(purchase?'خریداری':'فروخت')+' کا ٹیکس موازنہ — '+year);
  $('propertyBasis').textContent=purchase?T('For a purchase, enter the legally applicable fair market value. Amount is in Pakistani rupees.','خریداری کے لیے قانوناً قابل اطلاق فیئر مارکیٹ ویلیو روپے میں درج کریں۔'):T('For a sale, enter the gross sale consideration received. Amount is in Pakistani rupees.','فروخت کے لیے مجموعی وصول شدہ فروخت کی رقم روپے میں درج کریں۔');
  const empty=amount===null,invalid=!empty&&!Number.isFinite(amount),estimate=!empty&&!invalid?lookupPropertyRate(amount,year,section):null;
- const error=invalid?T('Enter a valid positive amount in rupees (up to PKR 1 trillion).','درست مثبت رقم درج کریں (زیادہ سے زیادہ ایک کھرب روپے)۔'):!empty&&!estimate?T('The applicable rate could not be found. Please verify the FBR rate card.','قابل اطلاق شرح نہیں ملی۔ FBR ریٹ کارڈ دیکھیں۔'):'';
+ const error=invalid?T('Check the amount and unit. Use a positive value up to PKR 1 trillion; do not mix different units.','درست مثبت رقم درج کریں (زیادہ سے زیادہ دس کھرب روپے)۔'):!empty&&!estimate?T('The applicable rate could not be found. Please verify the FBR rate card.','قابل اطلاق شرح نہیں ملی۔ FBR ریٹ کارڈ دیکھیں۔'):'';
  $('propertyError').hidden=!error;$('propertyError').textContent=error;$('propertyValue').setAttribute('aria-invalid',String(!!error));
  if(!estimate){
   $('propertyResultSubtitle').textContent=empty?T('Enter the property value to see your estimate.','ٹیکس کے تخمینے کے لیے جائیداد کی رقم درج کریں۔'):T('Review the property value or selected year.','جائیداد کی رقم یا ٹیکس سال چیک کریں۔');
@@ -237,7 +248,7 @@ function renderFinder(){
  const g=finderData[currentFinder];$('finderTitle').textContent=T(...g.title);$('finderIntro').textContent=T(...g.intro);
  $('finderDocs').replaceChildren(...g.docs.map(d=>E('li','',T(...d))));
  const actions=$('finderActions');actions.replaceChildren();
- const contact=E('a','btn',T('Request consultation ↗','مشاورت حاصل کریں ↗'));contact.href='#contact';contact.onclick=e=>{e.preventDefault();guideConsult(g.service,g.type,'I would like help with '+g.title[0]+'.');};actions.append(contact);
+ const contact=E('a','btn',T('Request consultation →','مشاورت حاصل کریں →'));contact.href='#contact';contact.onclick=e=>{e.preventDefault();guideConsult(g.service,g.type,'I would like help with '+g.title[0]+'.');};actions.append(contact);
  if(g.tool){const a=E('a','btn outline',T(...g.toolLabel));a.href=g.tool==='property'?'#property-tax':'#tools';a.onclick=e=>{e.preventDefault();goTool(g.tool);};actions.append(a);}
 }
 const packageInfo=[['Individual filing',0,'Salaried individual'],['Business compliance',1,'Business / AOP'],['Corporate advisory',6,'Company']];
@@ -256,9 +267,9 @@ function showCalc(id,data,feedback='',error=false){
  r.hidden=!data;if(data)metrics(id+'Results',data);else r.replaceChildren();
 }
 const amountHint=()=>T('Enter the amount in PKR to see the calculation.','حساب کے لیے روپے میں رقم درج کریں۔');
-const invalidHint=()=>T('Enter a valid non-negative amount (up to PKR 1 trillion).','درست غیر منفی رقم درج کریں (زیادہ سے زیادہ ایک کھرب روپے)۔');
+const invalidHint=()=>T('Enter a valid non-negative amount (up to PKR 1 trillion).','درست غیر منفی رقم درج کریں (زیادہ سے زیادہ دس کھرب روپے)۔');
 function businessTaxEstimate(v,professional=false){
- const bands=[[600000,0,0],[1200000,600000,.15],[1600000,1200000,.20],[3200000,1600000,.30],[5600000,3200000,.40],[Infinity,5600000,professional?.40:.45]];
+ const bands=[[600000,0,0],[1200000,600000,.15],[1600000,1200000,.20],[3200000,1600000,.30],[5600000,3200000,.40],[Infinity,5600000,professional ? .40 : .45]];
  let base=0;for(const [top,bottom,rate] of bands){if(v<=bottom)break;base+=(Math.min(v,top)-bottom)*rate;if(v<=top)break;}
  const surcharge=v>10000000?base*.1:0;
  return{base,surcharge,total:base+surcharge};
@@ -271,7 +282,7 @@ function renderBusiness(){
  showCalc('business',[[T('Normal slab tax','عام انکم ٹیکس'),base],[T('Section 4AB surcharge','دفعہ 4AB سرچارج'),surcharge],[T('Normal tax including surcharge','سرچارج سمیت عام ٹیکس'),total,true],[T('Effective rate','اوسط شرح'),(n?total/n*100:0).toFixed(2)+'%']],T('Tax year '+$('businessYear').value+' · normal income tax only','ٹیکس سال '+$('businessYear').value+' — صرف عام انکم ٹیکس'));
 }
 function companyTaxEstimate(profit,turnover,small=false){
- const rate=small?.20:.29,normal=profit*rate,minimum=turnover===null?null:turnover*.0125;
+ const rate=small ? .20 : .29,normal=profit*rate,minimum=turnover===null?null:turnover*.0125;
  return{rate,normal,minimum,higher:minimum===null?null:Math.max(normal,minimum)};
 }
 function renderCompany(){
@@ -345,7 +356,7 @@ function vehicleRow(year,engine){
 function renderVehicle(){
  const n=flexibleAmount($('vehicleValue').value),y=$('vehicleYear').value;
  if(n===null)return showCalc('vehicle',null,amountHint());
- if(!validAmount(n)||n===0)return showCalc('vehicle',null,T('Enter a valid positive vehicle value (up to PKR 1 trillion).','گاڑی کی درست مثبت قیمت درج کریں (زیادہ سے زیادہ ایک کھرب روپے)۔'),true);
+ if(!validAmount(n)||n===0)return showCalc('vehicle',null,T('Enter a valid positive vehicle value (up to PKR 1 trillion).','گاڑی کی درست مثبت قیمت درج کریں (زیادہ سے زیادہ دس کھرب روپے)۔'),true);
  if($('vehicleEngine').value==='')return showCalc('vehicle',null,T('Select the vehicle engine capacity first.','پہلے گاڑی کے انجن کی گنجائش منتخب کریں۔'));
  const row=vehicleRow(y,Number($('vehicleEngine').value));
  if(!row)return showCalc('vehicle',null,T('Rate not available. Check the FBR card.','شرح دستیاب نہیں۔ FBR ریٹ کارڈ چیک کریں۔'),true);
@@ -385,7 +396,10 @@ applyGuidedLanguage();
 
 const prm=new URLSearchParams(location.search),isAdvice=document.body.dataset.view==='advisory';
 const originalGo=goTool;goTool=function(id){if(isAdvice){location.href='calculators.html'+(id==='property'?'#property-tax':'?tool='+encodeURIComponent(id)+'#tools');return}originalGo(id)};
+if(isAdvice&&prm.get('topic')==='property'){$('clientMessage').value='I am planning a property transaction and would like help checking my filer status.';$('clientService').value='0'}
 if(!isAdvice){
+ $('printProperty').onclick=()=>{document.body.classList.add('print-property');window.print();document.body.classList.remove('print-property')};
+ if(prm.get('side')==='sell'){$('propertySell').checked=true;renderProperty()}
  const k=prm.get('tool');if(['salary','business','company','auto','vehicle','bank','exports','wht','recon','check'].includes(k))goTool(k);
  if(['2026','2027'].includes(prm.get('year'))&&/^\d+$/.test(prm.get('row')||'')){$('rateYear').value=prm.get('year');$('rateYear').onchange();$('rateSearch').value='row:'+prm.get('row');$('rateSearch').oninput()}
 }
