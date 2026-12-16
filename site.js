@@ -1,0 +1,17 @@
+const by=id=>document.getElementById(id), nodes=[...document.querySelectorAll('[data-u]')], saved=nodes.map(n=>n.innerHTML);
+let ur=false;try{ur=localStorage.getItem('tes_guided_language')==='ur'}catch{}
+function lang(){nodes.forEach((n,i)=>{if(ur){n.textContent=n.dataset.u;n.lang='ur';n.dir='rtl'}else{n.innerHTML=saved[i];n.removeAttribute('lang');n.removeAttribute('dir')}});by('lang').textContent=ur?'English':'اردو'}
+by('lang').onclick=()=>{ur=!ur;try{localStorage.setItem('tes_guided_language',ur?'ur':'en')}catch{}lang()};lang();
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g,' ').trim()}
+function lookup(q){const t=norm(q).split(' ').filter(w=>w&&!['section','tax','the','of'].includes(w));const code=norm(q).replace(/^section /,'');return catalog.filter(r=>/^\d+[a-z]*(?: [a-z0-9]+)+$/.test(code)?norm(r.join(' ')).includes(code):t.every(w=>norm(r.join(' ')).includes(w))).sort((a,b)=>Number(norm(b[0]).includes(norm(q)))-Number(norm(a[0]).includes(norm(q))))}
+if(by('search')){let cap=10;function run(){const q=by('q').value.trim(),box=by('hits');box.replaceChildren();if(!q)return;const rows=lookup(q);box.textContent=rows.length?rows.length+' results':'No exact match. Try a section number, service or shorter phrase.';for(const [title,desc,url,category] of rows.slice(0,cap)){const a=document.createElement('a');a.href=url;a.className='row';for(const [tag,str] of [['small',category],['strong',title],['p',desc]]){const n=document.createElement(tag);n.textContent=str;a.append(n)}box.append(a)}if(rows.length>cap){const b=document.createElement('button');b.textContent='Show more';b.onclick=()=>{cap+=15;run()};box.append(b)}}
+by('q').oninput=()=>{cap=10;run()};by('search').onsubmit=e=>{e.preventDefault();run();by('hits').scrollIntoView()};by('q').value=new URLSearchParams(location.search).get('q')||'';run()}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-kind]').forEach(x=>x.hidden=!!b.dataset.filter&&x.dataset.kind!==b.dataset.filter)});
+if(by('reconcile')){by('reconcile').onsubmit=e=>{e.preventDefault();const v=[...e.target.querySelectorAll('input')].map(x=>Math.round(+x.value*100));const fmt=n=>'PKR '+(Math.abs(n)/100).toLocaleString('en-PK',{minimumFractionDigits:2});by('diff').textContent=['Expected vs withheld','Withheld vs deposited','Deposited vs statement'].map((s,i)=>s+': '+fmt(v[i]-v[i+1])+(v[i]===v[i+1]?' · matched':v[i]>v[i+1]?' · first amount higher':' · second amount higher')).join('\n')};by('reconcile').oninput=()=>by('diff').textContent=''}
+if(by('review'))by('review').onsubmit=e=>{e.preventDefault();const items=[...e.target.querySelectorAll('select')].filter(s=>s.value==='check').map(s=>'• '+s.dataset.action);by('steps').textContent=items.length?items.join('\n'):'No open checks selected. This is not confirmation of compliance.'}
+
+if(by('review'))by('review').onchange=()=>by('steps').textContent='';
+if(document.body.dataset.home){
+ const route=()=>{const key=location.hash.slice(1);if(['start','services','industries','about','contact','packages'].includes(key))location.replace('advisory.html#'+key);if(['property-tax','calculator-centre','tools','rate-directory','resources'].includes(key))location.replace('calculators.html#'+key)};
+ route();window.addEventListener('hashchange',route);
+}
