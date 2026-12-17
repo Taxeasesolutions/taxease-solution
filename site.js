@@ -51,3 +51,65 @@ if(document.body.dataset.home){
  const route=()=>{const key=location.hash.slice(1);if(['start','services','industries','about','contact','packages'].includes(key))location.replace('advisory.html#'+key);if(['property-tax','calculator-centre','tools','rate-directory','resources'].includes(key))location.replace('calculators.html#'+key)};
  route();window.addEventListener('hashchange',route);
 }
+
+;(()=>{
+if(typeof window==='undefined'||!window.location||location.origin!=='https://www.taxeasesolution.com.pk'||window.tesMetrics)return;
+const page=location.pathname==='/'?'index':location.pathname.slice(1).replace(/\.html$/,'');
+if(!["advisory", "businesses", "calculators", "faceless-appeals", "filing", "freelance", "incorporation", "index", "individuals", "insights", "monthly", "notices", "practice", "privacy", "pro", "professionals", "research", "review", "sales-tax", "search", "uae-rental-income"].includes(page))return;
+window.tesMetrics=true;
+const ID='G-D066HTW3ND', key='tes_analytics_v1', off='ga-disable-'+ID;
+let active=false,choice='';
+function read(){try{return localStorage.getItem(key)||''}catch{return ''}}
+choice=read();
+const bar=document.createElement('section');
+bar.setAttribute('aria-label','Analytics preferences');
+bar.style.cssText='position:fixed;bottom:12px;left:12px;width:min(408px,calc(100vw - 24px));box-sizing:border-box;background:white;color:#102d3c;padding:18px;border:1px solid #bfd4d0;border-radius:14px;box-shadow:0 6px 30px #03182430;z-index:99999;font:15px/1.45 system-ui;max-height:80vh;overflow:auto';
+bar.innerHTML='<strong>Allow optional analytics?</strong><p style="margin:7px 0 14px;color:#344852;font:inherit">Google Analytics uses cookies to count page visits, calculator use and WhatsApp actions. We exclude tax amounts and message text. The site works either way. <a style="color:#006456;text-decoration:underline" href="/privacy.html#analytics">Privacy details</a></p>';
+function button(label,fn){
+ const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+ btn.style.cssText='background:#09594f;color:white;border:none;padding:11px 16px;border-radius:7px;margin:2px 8px 2px 0;font:600 14px system-ui;cursor:pointer';
+ btn.onclick=fn;bar.append(btn)
+}
+button('Decline',()=>save('no'));button('Allow analytics',()=>save('yes'));
+const settings=document.createElement('button');
+settings.textContent='Analytics settings';settings.type='button';
+settings.style.cssText='display:block;background:#103344;color:#fff;padding:12px 15px;border:0;border-radius:6px;margin:8px auto 24px;text-decoration:underline;font:14px system-ui;cursor:pointer';
+settings.onclick=()=>{bar.style.display='block';bar.querySelector('button').focus()};
+document.body.append(settings,bar);
+const fields={page_location:location.origin+'/'+(page==='index'?'':page+'.html'),page_title:'Tax Ease Solution | '+page,page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false};
+function tag(){window.dataLayer.push(arguments)}
+function track(name,props={}){if(active)tag('event',name,{...fields,...props,send_to:ID})}
+function enable(){
+ if(active)return;
+ active=true;window[off]=false;window.dataLayer=window.dataLayer||[];
+ tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+ tag('js',new Date());tag('config',ID,{...fields,send_page_view:false,cookie_domain:'www.taxeasesolution.com.pk'});
+ track('page_view');
+ const s=document.createElement('script');s.async=true;s.referrerPolicy='no-referrer';s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s);
+}
+function save(v){
+ try{localStorage.setItem(key,v)}catch{}
+ bar.style.display='none';
+ if(v==='yes'){enable();return}
+ window[off]=true;
+ for(const c of document.cookie.split(';')){
+ const name=c.split('=')[0].trim();
+ if(name==='_ga'||name==='_ga_D066HTW3ND')for(const domain of ['',';Domain=www.taxeasesolution.com.pk',';Domain=taxeasesolution.com.pk'])document.cookie=name+'=;Max-Age=0;Path=/'+domain;
+ }
+ if(active){active=false;location.reload()}
+}
+window.addEventListener('storage',e=>{if((e.key===key||e.key===null)&&active&&read()!=='yes'){window[off]=true;location.reload()}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&active&&read()!=='yes')location.reload()});
+if(choice==='yes'||choice==='no')bar.style.display='none';
+if(choice==='yes')enable();
+document.addEventListener('click',e=>{
+ if(e.target.closest('a[href^="https://wa.me/923170615550"]'))track('whatsapp_click')
+},true);
+document.addEventListener('submit',e=>{if(e.target.id==='contactForm')track('whatsapp_draft')},true);
+const seen=new Set();
+document.addEventListener('change',e=>{
+ if(!active||page!=='calculators')return;
+ const kind=new Map(Object.entries({propertyValue:'property',salary:'salary',businessIncome:'business',companyProfit:'company',companyTurnover:'company',autoValue:'withholding',vehicleValue:'vehicle',gstValue:'sales_tax',whtValue:'manual',taxLiability:'balance'})).get(e.target.id);
+ if(kind&&!seen.has(kind)){seen.add(kind);track('calculator_use',{calculator_type:kind})}
+},true);
+})();
