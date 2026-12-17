@@ -55,7 +55,7 @@ if(document.body.dataset.home){
 ;(()=>{
 if(typeof window==='undefined'||!window.location||location.origin!=='https://www.taxeasesolution.com.pk'||window.tesMetrics)return;
 const page=location.pathname==='/'?'index':location.pathname.slice(1).replace(/\.html$/,'');
-if(!["advisory", "businesses", "calculators", "faceless-appeals", "filing", "freelance", "incorporation", "index", "individuals", "insights", "monthly", "notices", "practice", "privacy", "pro", "professionals", "research", "review", "sales-tax", "search", "uae-rental-income"].includes(page))return;
+if(!["fbr-digital-reporting-draft","fbr-cargo-declaration-draft","sindh-appeal-allocation","atl-u-undertaking","section-161-reconciliation","advisory", "businesses", "calculators", "faceless-appeals", "filing", "freelance", "incorporation", "index", "individuals", "insights", "monthly", "notices", "practice", "privacy", "pro", "professionals", "research", "review", "sales-tax", "search", "uae-rental-income"].includes(page))return;
 window.tesMetrics=true;
 const ID='G-D066HTW3ND', key='tes_analytics_v1', off='ga-disable-'+ID;
 let active=false,choice='';
