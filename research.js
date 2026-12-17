@@ -1,4 +1,5 @@
-(()=>{
+(async()=>{
+if(window.loadTES52)await window.loadTES52();
 const el=id=>document.getElementById(id+'51'),form=el('controls'),cards=Array.from(el('results').children);
 const key='tes_research_ids_v1',controls=['type','org','year','section'],normalize=s=>s.toLowerCase().replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/\bu\s*\/\s*s\b|\bsections?\b|\bsec\b/g,' ').replace(/[()/.\-–•·,]+/g,' ').replace(/\s+/g,' ').trim();
 let saved=new Set();
@@ -7,7 +8,7 @@ function matches(r,tokens,cat,org,year,section){
  const d=r.dataset;
  if(cat&&d.type!==cat||org&&org!==d.org||year&&year!==d.year)return false;
  if(section&&!d.law.split(' · ').some(x=>x===section||x.startsWith(section+'(')))return false;
- const text=normalize(r.textContent+' '+d.law);
+ const text=normalize(Array.from(r.children||[]).map(x=>x.textContent).join(' ')+' '+r.textContent+' '+d.law);
  return tokens.every(t=>text.includes(t))
 }
 function apply(){
